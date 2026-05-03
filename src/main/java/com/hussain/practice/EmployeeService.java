@@ -17,6 +17,21 @@ public class EmployeeService {
         return employeeRepository.findAll();
     }
 
+    //records will be commited to db (No roll back operation) if any records faces exception
+
+    public void createEmployee(List<Employee> employees) throws Exception {
+
+        for(int i = 0; i < employees.size(); i++){
+            if(i == employees.size()-1 ){
+                int x = 100/0;
+            }
+            employeeRepository.save(employees.get(i));
+        }
+    }
+
+    //nothing will be commited to db (roll back operation) if any records faces exception (either all or none)
+
+//    @Transactional
 //    public void createEmployee(List<Employee> employees) throws Exception {
 //
 //        for(int i = 0; i < employees.size(); i++){
@@ -27,16 +42,6 @@ public class EmployeeService {
 //        }
 //    }
 
-    @Transactional
-    public void createEmployee(List<Employee> employees) throws Exception {
-
-        for(int i = 0; i < employees.size(); i++){
-            if(i == employees.size()-1 ){
-                int x = 100/0;
-            }
-            employeeRepository.save(employees.get(i));
-        }
-    }
 
     public Employee fetchEmployeeById(Long id) throws Exception {
 
