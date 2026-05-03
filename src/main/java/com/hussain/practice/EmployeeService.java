@@ -2,6 +2,7 @@ package com.hussain.practice;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -16,14 +17,25 @@ public class EmployeeService {
         return employeeRepository.findAll();
     }
 
-    public Employee createEmployee(Employee employee) throws Exception {
-        if(employee.getName() == null || employee.getName().isBlank()){
-            //employee.getName() == null  means in body name field is not even provided
-            //employee.getName().isBlank() means "name": "" or " " (check blank or blank space)
-            throw new Exception("Name is a required field!");
+//    public void createEmployee(List<Employee> employees) throws Exception {
+//
+//        for(int i = 0; i < employees.size(); i++){
+//            if(i == employees.size()-1 ){
+//                int x = 100/0;
+//            }
+//            employeeRepository.save(employees.get(i));
+//        }
+//    }
+
+    @Transactional
+    public void createEmployee(List<Employee> employees) throws Exception {
+
+        for(int i = 0; i < employees.size(); i++){
+            if(i == employees.size()-1 ){
+                int x = 100/0;
+            }
+            employeeRepository.save(employees.get(i));
         }
-        employeeRepository.save(employee);
-        return employee;
     }
 
     public Employee fetchEmployeeById(Long id) throws Exception {

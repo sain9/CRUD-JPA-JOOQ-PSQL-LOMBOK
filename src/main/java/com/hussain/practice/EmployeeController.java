@@ -12,13 +12,11 @@ import java.util.List;
 @RestController
 public class EmployeeController {
 
-     private List<Employee> employeeList = new ArrayList<>();
 
      @Autowired
      private EmployeeService employeeService;
 
-//    @Autowired
-//    private Employee employee;
+
 
     @GetMapping("/employee")
     public List<Employee> getEmployee() {
@@ -32,8 +30,8 @@ public class EmployeeController {
     }
 
     @PostMapping("/employee")
-    public Employee createEmployee(@RequestBody Employee request) throws Exception {
-        return employeeService.createEmployee(request);
+    public void createEmployee(@RequestBody List<Employee> request) throws Exception {
+        employeeService.createEmployee(request);
 
     }
 

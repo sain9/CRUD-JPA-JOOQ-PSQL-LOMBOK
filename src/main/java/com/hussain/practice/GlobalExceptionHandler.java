@@ -17,4 +17,10 @@ public class GlobalExceptionHandler {
     public String handleException(Exception e){
         return e.getMessage();
     }
+
+    @ExceptionHandler(ArithmeticException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public String handleArithemeticException(ArithmeticException e){
+        return e.getMessage();
+    }
 }
